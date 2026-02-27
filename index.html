@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sundus Zahid | AI-Enhanced Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6e44ff;
+            --secondary-color: #0c0e27;
+            --accent-color: #00f5d4;
+            --text-color: #e2e2e2;
+            --card-bg: rgba(30, 30, 46, 0.7);
+            --lightning-color: #9d4edd;
+            --ai-color: #ff6b6b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, var(--secondary-color), #1a1a2e);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-color);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: rgba(12, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(110, 68, 255, 0.2);
+        }
+        
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+        
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.5s ease;
+        }
+        
+        .navbar-brand:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            color: var(--text-color) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at top right, rgba(110, 68, 255, 0.2), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(0, 245, 212, 0.15), transparent 50%);
+            color: white;
+            padding: 180px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%236e44ff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .hero-btns .btn {
+            margin-right: 15px;
+            margin-bottom: 10px;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .hero-btns .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border: none;
+        }
+        
+        .hero-btns .btn-outline-light {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        
+        .hero-btns .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+        
+        .hero-btns .btn:hover::before {
+            left: 100%;
+        }
+        
+        .hero-img {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: all 0.5s ease;
+        }
+        
+        .hero-img:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        
+        .hero-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            display: inline-block;
+            position: relative;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-content {
+            margin-top: 30px;
+        }
+        
+        .skill-bar {
+            margin-bottom: 25px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .skill-progress {
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress-bar {
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        /* AI Project Matchmaker Section */
+        .ai-matchmaker {
+            background: radial-gradient(circle at center, rgba(255, 107, 107, 0.1), transparent 70%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-matchmaker::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ff6b6b" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+        
+        .matchmaker-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .matchmaker-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 107, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+            z-index: 0;
+        }
+        
+        .matchmaker-container:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .ai-icon {
+            font-size: 4rem;
+            color: var(--ai-color);
+            margin-bottom: 20px;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+        
+        .match-form {
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .skills-select {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .skill-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-option:hover {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: var(--ai-color);
+        }
+        
+        .skill-option.selected {
+            background: rgba(255, 107, 107, 0.2);
+            border-color: var(--ai-color);
+            color: var(--ai-color);
+        }
+        
+        .interest-slider {
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .match-result {
+            background: rgba(30, 30, 46, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .match-result::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 107, 0.05), transparent);
+            z-index: 0;
+        }
+        
+        .match-percentage {
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--ai-color), #ff8e8e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .project-suggestion {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .compatibility-factors {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .factor {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .factor-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ai-color);
+        }
+        
+        .ai-thinking {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .thinking-dots {
+            display: inline-block;
+        }
+        
+        .thinking-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ai-color);
+            margin: 0 3px;
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+        
+        .thinking-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .thinking-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        /* Projects Section */
+        .projects {
+            background: radial-gradient(circle at bottom right, rgba(110, 68, 255, 0.1), transparent 50%);
+        }
+        
+        .project-card {
+            background: var(--card-bg);
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(110, 68, 255, 0.2);
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(110, 68, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+            z-index: 1;
+        }
+        
+        .project-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(110, 68, 255, 0.2);
+            border-color: rgba(110, 68, 255, 0.5);
+        }
+        
+        .project-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+        
+        .project-content {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .project-tags {
+            margin-bottom: 15px;
+        }
+        
+        .project-tag {
+            display: inline-block;
+            background: rgba(110, 68, 255, 0.2);
+            color: var(--accent-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(110, 68, 255, 0.3);
+        }
+        
+        /* Lightning Effect */
+        .lightning-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .project-card:hover .lightning-container {
+            opacity: 1;
+        }
+        
+        .lightning {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--lightning-color), transparent);
+            top: -100%;
+            left: 20%;
+            animation: lightning 1.5s infinite;
+            box-shadow: 0 0 10px 2px var(--lightning-color);
+        }
+        
+        .lightning:nth-child(2) {
+            left: 50%;
+            animation-delay: 0.5s;
+        }
+        
+        .lightning:nth-child(3) {
+            left: 80%;
+            animation-delay: 1s;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: radial-gradient(circle at top left, rgba(0, 245, 212, 0.1), transparent 50%);
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: rgba(110, 68, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(110, 68, 255, 0.2);
+        }
+        
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(110, 68, 255, 0.25);
+            color: white;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(110, 68, 255, 0.2);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+        
+        .social-link:hover::before {
+            opacity: 1;
+        }
+        
+        /* Animations */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color);
+            }
+            to {
+                text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 30px var(--accent-color);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        @keyframes lightning {
+            0% {
+                top: -100%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            20% {
+                opacity: 0;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Particle Background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-img {
+                margin-top: 40px;
+                transform: none;
+            }
+            
+            .hero-img:hover {
+                transform: none;
+            }
+            
+            .matchmaker-container {
+                padding: 20px;
+            }
+            
+            .compatibility-factors {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">SUNDUS ZAHID</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ai-matchmaker">AI Matchmaker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div id="particles-js"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1>Sundus Zahid</h1>
+                    <p class="lead">Full Stack Web Developer with a passion for creating innovative digital experiences. Explore my unique AI Project Matchmaker to discover how we can collaborate!</p>
+                    <div class="hero-btns">
+                        <a href="#ai-matchmaker" class="btn btn-primary">Try AI Matchmaker</a>
+                        <a href="#projects" class="btn btn-outline-light">View Projects</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="hero-img">
+                        <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1031&q=80" alt="Sundus Zahid" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <h3>My Journey</h3>
+                    <p class="about-content">
+                        I'm a passionate Full Stack Web Developer with expertise in both front-end and back-end technologies. My journey in web development started with a fascination for creating beautiful, functional websites that solve real-world problems.
+                    </p>
+                    <p>
+                        I specialize in creating responsive, user-friendly web applications using modern technologies like HTML5, CSS3, Bootstrap, PHP, Laravel, MySQL, and SQL. I'm always eager to learn new technologies and take on challenging projects that push my boundaries.
+                    </p>
+                    <p>
+                        When I'm not coding, you can find me exploring new web development trends, contributing to open-source projects, or reading about the latest advancements in technology. I believe in continuous learning and sharing knowledge with the developer community.
+                    </p>
+                    <a href="resume.html" class="btn btn-primary mt-3">Download CV</a>
+                </div>
+                <div class="col-lg-6">
+                    <h3>My Skills</h3>
+                    <div class="skill-bar animate-on-scroll">
+                        <div class="skill-name">
+                            <span>HTML/CSS3</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-width="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar animate-on-scroll">
+                        <div class="skill-name">
+                            <span>Bootstrap</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar animate-on-scroll">
+                        <div class="skill-name">
+                            <span>PHP</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-width="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar animate-on-scroll">
+                        <div class="skill-name">
+                            <span>Laravel</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar animate-on-scroll">
+                        <div class="skill-name">
+                            <span>MySQL/SQL</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-width="90"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Project Matchmaker Section -->
+    <section id="ai-matchmaker" class="ai-matchmaker">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI Project Matchmaker</h2>
+                <p class="lead">Discover your perfect project collaboration with my AI-powered matchmaking system</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="matchmaker-container animate-on-scroll">
+                        <div class="ai-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="text-center mb-4">Find Your Perfect Project Match</h3>
+                        <p class="text-center mb-4">Tell me about your skills and interests, and my AI system will recommend the ideal project for us to collaborate on!</p>
+                        
+                        <div class="match-form">
+                            <div class="form-group">
+                                <label class="form-label">Your Skills (Select up to 5)</label>
+                                <div class="skills-select">
+                                    <div class="skill-option" data-skill="html">HTML</div>
+                                    <div class="skill-option" data-skill="css">CSS</div>
+                                    <div class="skill-option" data-skill="bootstrap">Bootstrap</div>
+                                    <div class="skill-option" data-skill="php">PHP</div>
+                                    <div class="skill-option" data-skill="laravel">Laravel</div>
+                                    <div class="skill-option" data-skill="mysql">MySQL</div>
+                                    <div class="skill-option" data-skill="sql">SQL</div>
+                                    <div class="skill-option" data-skill="javascript">JavaScript</div>
+                                    <div class="skill-option" data-skill="jquery">jQuery</div>
+                                    <div class="skill-option" data-skill="ui-design">UI Design</div>
+                                    <div class="skill-option" data-skill="ux-design">UX Design</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Project Interest Level</label>
+                                <input type="range" class="interest-slider" min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>Casual Interest</span>
+                                    <span>Highly Passionate</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Preferred Project Type</label>
+                                <select class="form-control">
+                                    <option value="">Select a project type</option>
+                                    <option value="ecommerce">E-commerce Website</option>
+                                    <option value="cms">Content Management System</option>
+                                    <option value="webapp">Web Application</option>
+                                    <option value="portfolio">Portfolio Website</option>
+                                    <option value="dashboard">Data Dashboard</option>
+                                    <option value="api">API Development</option>
+                                </select>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button id="findMatch" class="btn btn-primary btn-lg">Find My Project Match</button>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-thinking">
+                            <p>Analyzing your skills and interests<span class="thinking-dots"><span>.</span><span>.</span><span>.</span></span></p>
+                        </div>
+                        
+                        <div class="match-result">
+                            <div class="match-percentage">87%</div>
+                            <h4 class="text-center">Excellent Match!</h4>
+                            <p class="text-center">Based on your skills and interests, we would work great together on:</p>
+                            
+                            <div class="project-suggestion">
+                                <h5>Custom E-commerce Platform</h5>
+                                <p>A full-featured online store with product management, shopping cart, user authentication, and payment integration.</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Laravel</span>
+                                    <span class="project-tag">MySQL</span>
+                                    <span class="project-tag">Bootstrap</span>
+                                    <span class="project-tag">Payment API</span>
+                                </div>
+                            </div>
+                            
+                            <div class="compatibility-factors">
+                                <div class="factor">
+                                    <div class="factor-value">92%</div>
+                                    <div class="factor-label">Skill Match</div>
+                                </div>
+                                <div class="factor">
+                                    <div class="factor-value">85%</div>
+                                    <div class="factor-label">Interest Alignment</div>
+                                </div>
+                                <div class="factor">
+                                    <div class="factor-value">78%</div>
+                                    <div class="factor-label">Learning Potential</div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <button class="btn btn-outline-primary me-2">View Project Details</button>
+                                <button class="btn btn-primary">Start Collaboration</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Projects</h2>
+            </div>
+            <div class="row">
+                <!-- Project 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card animate-on-scroll">
+                        <div class="lightning-container">
+                            <div class="lightning"></div>
+                            <div class="lightning"></div>
+                            <div class="lightning"></div>
+                        </div>
+                        <div class="project-img">
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" alt="E-commerce Platform">
+                        </div>
+                        <div class="project-content">
+                            <h4>LaraShop E-commerce</h4>
+                            <div class="project-tags">
+                                <span class="project-tag">Laravel</span>
+                                <span class="project-tag">MySQL</span>
+                                <span class="project-tag">Bootstrap</span>
+                                <span class="project-tag">PHP</span>
+                            </div>
+                            <p>A full-featured e-commerce platform built with Laravel, featuring user authentication, product management, shopping cart, and secure payment processing.</p>
+                            <a href="larashop.html" class="btn btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 - Restaurant Website -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card animate-on-scroll">
+                        <div class="lightning-container">
+                            <div class="lightning"></div>
+                            <div class="lightning"></div>
+                            <div class="lightning"></div>
+                        </div>
+                        <div class="project-img">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Restaurant Website">
+                        </div>
+                        <div class="project-content">
+                            <h4>GourmetHub Restaurant</h4>
+                            <div class="project-tags">
+                                <span class="project-tag">HTML5</span>
+                                <span class="project-tag">CSS3</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">jQuery</span>
+                            </div>
+                            <p>A responsive restaurant website with online menu, reservation system, and customer reviews. Features interactive elements with jQuery animations.</p>
+                            <a href="resturant.html" class="btn btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 - Perfume Website -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="project-card animate-on-scroll">
+                        <div class="lightning-container">
+                            <div class="lightning"></div>
+                            <div class="lightning"></div>
+                            <div class="lightning"></div>
+                        </div>
+                        <div class="project-img">
+                            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Perfume Website">
+                        </div>
+                        <div class="project-content">
+                            <h4>Essence Perfumes</h4>
+                            <div class="project-tags">
+                                <span class="project-tag">HTML5</span>
+                                <span class="project-tag">CSS3</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">jQuery</span>
+                            </div>
+                            <p>An elegant e-commerce platform for luxury perfumes with product catalog, fragrance finder tool, and interactive product showcases using jQuery.</p>
+                            <a href="perfumes.html" class="btn btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p>Feel free to reach out to me for any inquiries or collaboration opportunities.</p>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h5>Location</h5>
+                                <p>Karachi, Pakistan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5>Email</h5>
+                                <p> sunduszahid633@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h5>Phone</h5>
+                                <p>+92 3173754974</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="contact-form animate-on-scroll">
+                        <h3>Send Me a Message</h3>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Subject">
+                            <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                            <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="text-center">© 2026 Sundus Zahid. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Initialize particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS("particles-js", {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#6e44ff" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#6e44ff",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    }
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        $(window).scroll(function() {
+            if ($(window).scrollTop() > 50) {
+                $('.navbar').addClass('scrolled');
+            } else {
+                $('.navbar').removeClass('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        $('a[href*="#"]').on('click', function(e) {
+            e.preventDefault();
+            
+            $('html, body').animate(
+                {
+                    scrollTop: $($(this).attr('href')).offset().top - 70,
+                },
+                500,
+                'linear'
+            );
+        });
+        
+        // Animation on scroll
+        function checkScroll() {
+            $('.animate-on-scroll').each(function() {
+                const elementTop = $(this).offset().top;
+                const windowBottom = $(window).scrollTop() + $(window).height();
+                
+                if (elementTop < windowBottom - 50) {
+                    $(this).addClass('animated');
+                    
+                    // Animate skill bars
+                    if ($(this).hasClass('skill-bar')) {
+                        const width = $(this).find('.skill-progress-bar').data('width');
+                        $(this).find('.skill-progress-bar').css('width', width + '%');
+                    }
+                }
+            });
+        }
+        
+        $(window).on('scroll', checkScroll);
+        $(document).ready(checkScroll);
+        
+        // Navbar active state update on scroll
+        $(window).scroll(function() {
+            const scrollPos = $(document).scrollTop();
+            
+            $('.nav-link').each(function() {
+                const currLink = $(this);
+                const refElement = $(currLink.attr('href'));
+                
+                if (refElement.position().top <= scrollPos + 100 && 
+                    refElement.position().top + refElement.height() > scrollPos) {
+                    $('.nav-link').removeClass('active');
+                    currLink.addClass('active');
+                } else {
+                    currLink.removeClass('active');
+                }
+            });
+        });
+
+        // Form submission
+        $('#contactForm').on('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Add random lightning effect to project cards on hover
+        $('.project-card').on('mouseenter', function() {
+            const lightningContainer = $(this).find('.lightning-container');
+            const lightnings = lightningContainer.find('.lightning');
+            
+            lightnings.each(function() {
+                const randomLeft = Math.random() * 80 + 10; // Between 10% and 90%
+                $(this).css('left', randomLeft + '%');
+                
+                const randomDelay = Math.random() * 1.5;
+                $(this).css('animation-delay', randomDelay + 's');
+            });
+        });
+
+        // AI Project Matchmaker functionality
+        $(document).ready(function() {
+            let selectedSkills = [];
+            const maxSkills = 5;
+            
+            // Skill selection
+            $('.skill-option').on('click', function() {
+                const skill = $(this).data('skill');
+                
+                if ($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    selectedSkills = selectedSkills.filter(s => s !== skill);
+                } else {
+                    if (selectedSkills.length < maxSkills) {
+                        $(this).addClass('selected');
+                        selectedSkills.push(skill);
+                    } else {
+                        alert(`You can only select up to ${maxSkills} skills.`);
+                    }
+                }
+            });
+            
+            // Find match button
+            $('#findMatch').on('click', function() {
+                if (selectedSkills.length === 0) {
+                    alert('Please select at least one skill.');
+                    return;
+                }
+                
+                // Show thinking animation
+                $('.ai-thinking').show();
+                $('.match-result').hide();
+                
+                // Simulate AI processing
+                setTimeout(function() {
+                    $('.ai-thinking').hide();
+                    $('.match-result').fadeIn();
+                    
+                    // Generate random match percentage between 70-95%
+                    const matchPercent = Math.floor(Math.random() * 26) + 70;
+                    $('.match-percentage').text(matchPercent + '%');
+                    
+                    // Update factor values based on match percentage
+                    const skillMatch = Math.min(100, matchPercent + 5);
+                    const interestAlign = Math.min(100, matchPercent - 7);
+                    const learningPotential = Math.min(100, matchPercent - 12);
+                    
+                    $('.factor-value').eq(0).text(skillMatch + '%');
+                    $('.factor-value').eq(1).text(interestAlign + '%');
+                    $('.factor-value').eq(2).text(learningPotential + '%');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
